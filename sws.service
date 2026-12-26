@@ -1,0 +1,19 @@
+[Unit]
+Description=Static Web Server for rwxroot.dev
+Documentation=https://static-web-server.net/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rwxroot
+Group=rwxroot
+WorkingDirectory=/srv/rwxroot.dev
+ExecStart=/usr/local/bin/static-web-server --config-file /srv/rwxroot.dev/sws.toml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
